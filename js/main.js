@@ -138,12 +138,12 @@
     dot.id = 'cursor-dot';
     const ring = document.createElement('div');
     ring.id = 'cursor-ring';
-    let petals = '';
+    /*let petals = '';
     for (let i = 0; i < 6; i++) {
       petals += '<path d="M23 23 C19 17 20 9 23 4 C26 9 27 17 23 23Z" fill="' + (i % 2 ? '#fbe9f0' : '#e8407a') +
                 '" transform="rotate(' + (i * 60) + ' 23 23)"/>';
-    }
-    ring.innerHTML = '<div class="ring"></div><svg viewBox="0 0 46 46"><g>' + petals +
+    }*/
+    ring.innerHTML = '<div class="ring"></div><svg viewBox="0 0 46 46"><g>' 
                      '<circle cx="23" cy="23" r="2.6" fill="#f2b33d"/></g></svg>';
     const trail = document.createElement('canvas');
     trail.id = 'cursor-trail';
