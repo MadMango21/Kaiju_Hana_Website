@@ -5,7 +5,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 	<title>Kyeju Hana — Unreal Engine Co-Development Studio, London</title>
 	<meta name="description" content="Kyeju Hana is a London co-development studio for game design, 3D game art and tech art, specialising in Unreal Engine 5. Helping build games with monstrous passion.">
-	<meta name="theme-color" content="#0d0a14">
+	<meta name="theme-color" content="#080909">
 
 	<meta property="og:type" content="website">
 	<meta property="og:title" content="Kyeju Hana — Unreal Co-Development Studio">
@@ -13,7 +13,7 @@
 	<meta property="og:image" content="assets/img/sunset/arena-room.jpg">
 	<meta name="twitter:card" content="summary_large_image">
 
-	<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+	<link rel="icon" type="image/png" href="assets/img/team/KyeJuHanaLogoV1.png">
 
 	<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 	<link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,8 +24,6 @@
 
 	<script>document.documentElement.classList.add('js');</script>
 
-	<!-- Swap in your own kaiju model later: export a .glb from Unreal/Blender into assets/models/ and set the path here. -->
-	<script>window.KH_CONFIG = { kaijuModel: null /* e.g. 'assets/models/kaiju.glb' */ };</script>
 </head>
 <body class="is-loading">
 
@@ -38,26 +36,26 @@
 		<svg class="loader-scene" viewBox="0 0 400 260" aria-hidden="true">
 			<defs>
 				<linearGradient id="horizonGrad" x1="0" x2="1">
-					<stop offset="0" stop-color="#e8407a" stop-opacity="0"/>
-					<stop offset=".35" stop-color="#e8407a"/>
-					<stop offset=".5" stop-color="#f2b33d"/>
-					<stop offset=".65" stop-color="#e8407a"/>
-					<stop offset="1" stop-color="#e8407a" stop-opacity="0"/>
+					<stop offset="0" stop-color="#8f102b" stop-opacity="0"/>
+					<stop offset=".35" stop-color="#8f102b"/>
+					<stop offset=".5" stop-color="#719653"/>
+					<stop offset=".65" stop-color="#8f102b"/>
+					<stop offset="1" stop-color="#8f102b" stop-opacity="0"/>
 				</linearGradient>
 				<linearGradient id="budGrad" x1="0" y1="0" x2="0" y2="1">
-					<stop offset="0" stop-color="#fbe9f0"/>
-					<stop offset=".6" stop-color="#e8407a"/>
-					<stop offset="1" stop-color="#7a1a44"/>
+					<stop offset="0" stop-color="#f3f4ef"/>
+					<stop offset=".6" stop-color="#8f102b"/>
+					<stop offset="1" stop-color="#79182a"/>
 				</linearGradient>
 				<linearGradient id="petalGrad" x1="0" y1="1" x2="0" y2="0">
-					<stop offset="0" stop-color="#f2b33d"/>
-					<stop offset=".25" stop-color="#e8407a"/>
-					<stop offset=".8" stop-color="#ff7aa6"/>
-					<stop offset="1" stop-color="#fbe9f0"/>
+					<stop offset="0" stop-color="#719653"/>
+					<stop offset=".25" stop-color="#8f102b"/>
+					<stop offset=".8" stop-color="#b64259"/>
+					<stop offset="1" stop-color="#f3f4ef"/>
 				</linearGradient>
 				<radialGradient id="chestGlow">
-					<stop offset="0" stop-color="#e8407a" stop-opacity=".55"/>
-					<stop offset="1" stop-color="#e8407a" stop-opacity="0"/>
+					<stop offset="0" stop-color="#8f102b" stop-opacity=".55"/>
+					<stop offset="1" stop-color="#8f102b" stop-opacity="0"/>
 				</radialGradient>
 				<clipPath id="aboveHorizon"><rect x="0" y="0" width="400" height="232"/></clipPath>
 			</defs>
@@ -65,7 +63,7 @@
 			<g clip-path="url(#aboveHorizon)">
 				<g class="loader-kaiju">
 					<!-- body, shoulder spines and horned head -->
-					<path fill="#06040b" stroke="rgba(232,64,122,.55)" stroke-width="1.2" stroke-linejoin="round"
+					<path fill="#080909" stroke="rgba(143,16,43,.55)" stroke-width="1.2" stroke-linejoin="round"
 						d="M66 250 L86 190 C92 160 100 142 118 128 L102 106 L128 116 L120 84 L146 104 L146 72 L166 96
 						   C168 74 176 58 188 52 L183 34 L197 48 L200 45 L203 48 L217 34 L212 52
 						   C224 58 232 74 234 96 L254 72 L254 104 L280 84 L272 116 L298 106 L282 128
@@ -76,7 +74,7 @@
 					<!-- glow where the lily is held -->
 					<ellipse cx="200" cy="160" rx="70" ry="54" fill="url(#chestGlow)"/>
 					<!-- cradling arms + claws -->
-					<g fill="#140b1d" stroke="rgba(232,64,122,.7)" stroke-width="1.3" stroke-linejoin="round">
+					<g fill="#17191a" stroke="rgba(143,16,43,.7)" stroke-width="1.3" stroke-linejoin="round">
 						<path d="M118 128 C98 150 98 192 124 206 C148 218 178 204 194 186 L188 174 C172 188 152 194 142 186 C130 176 132 154 144 140 Z"/>
 						<path d="M282 128 C302 150 302 192 276 206 C252 218 222 204 206 186 L212 174 C228 188 248 194 258 186 C270 176 268 154 256 140 Z"/>
 						<path d="M186 184 L184 166 L194 180 Z"/>
@@ -86,7 +84,7 @@
 			</g>
 
 			<!-- tiny city skyline for scale -->
-			<path fill="#0b0712" d="M0 232 V218 H14 V210 H22 V220 H34 V206 H40 V200 H46 V206 H52 V222 H66 V214 H78 V224 H92 V212 H100 V204 H108 V216 H118 V224 H130 V218 H142 V226
+			<path fill="#101112" d="M0 232 V218 H14 V210 H22 V220 H34 V206 H40 V200 H46 V206 H52 V222 H66 V214 H78 V224 H92 V212 H100 V204 H108 V216 H118 V224 H130 V218 H142 V226
 				H258 V218 H270 V224 H282 V214 H292 V206 H298 V214 H308 V222 H320 V210 H330 V202 H336 V210 H346 V220 H358 V212 H368 V222 H380 V214 H390 V220 H400 V232 Z"/>
 			<line class="loader-horizon" x1="0" y1="232" x2="400" y2="232"/>
 
@@ -101,7 +99,7 @@
 				<path class="petal" style="--r:48deg;--d:.06s"  d="M200 172 C186 148 189 118 200 96 C211 118 214 148 200 172 Z"/>
 				<path class="petal" style="--r:-16deg;--d:.12s" d="M200 172 C185 146 188 112 200 88 C212 112 215 146 200 172 Z"/>
 				<path class="petal" style="--r:16deg;--d:.12s"  d="M200 172 C185 146 188 112 200 88 C212 112 215 146 200 172 Z"/>
-				<circle class="petal" style="--r:0deg;--d:.2s" cx="200" cy="166" r="5" fill="#f2b33d"/>
+				<circle class="petal" style="--r:0deg;--d:.2s" cx="200" cy="166" r="5" fill="#719653"/>
 			</g>
 		</svg>
 
@@ -123,13 +121,13 @@
 		<a class="brand" href="#top" aria-label="Kyeju Hana home">
 			<svg viewBox="0 0 40 40" aria-hidden="true">
 				<g transform="translate(20 20)">
-					<path d="M0 0 C-4 -6 -3 -14 0 -18 C3 -14 4 -6 0 0Z" fill="#e8407a"/>
-					<path d="M0 0 C-4 -6 -3 -14 0 -18 C3 -14 4 -6 0 0Z" fill="#fbe9f0" transform="rotate(60)"/>
-					<path d="M0 0 C-4 -6 -3 -14 0 -18 C3 -14 4 -6 0 0Z" fill="#e8407a" transform="rotate(120)"/>
-					<path d="M0 0 C-4 -6 -3 -14 0 -18 C3 -14 4 -6 0 0Z" fill="#fbe9f0" transform="rotate(180)"/>
-					<path d="M0 0 C-4 -6 -3 -14 0 -18 C3 -14 4 -6 0 0Z" fill="#e8407a" transform="rotate(240)"/>
-					<path d="M0 0 C-4 -6 -3 -14 0 -18 C3 -14 4 -6 0 0Z" fill="#fbe9f0" transform="rotate(300)"/>
-					<circle r="2.6" fill="#f2b33d"/>
+					<path d="M0 0 C-4 -6 -3 -14 0 -18 C3 -14 4 -6 0 0Z" fill="#8f102b"/>
+					<path d="M0 0 C-4 -6 -3 -14 0 -18 C3 -14 4 -6 0 0Z" fill="#f3f4ef" transform="rotate(60)"/>
+					<path d="M0 0 C-4 -6 -3 -14 0 -18 C3 -14 4 -6 0 0Z" fill="#8f102b" transform="rotate(120)"/>
+					<path d="M0 0 C-4 -6 -3 -14 0 -18 C3 -14 4 -6 0 0Z" fill="#f3f4ef" transform="rotate(180)"/>
+					<path d="M0 0 C-4 -6 -3 -14 0 -18 C3 -14 4 -6 0 0Z" fill="#8f102b" transform="rotate(240)"/>
+					<path d="M0 0 C-4 -6 -3 -14 0 -18 C3 -14 4 -6 0 0Z" fill="#f3f4ef" transform="rotate(300)"/>
+					<circle r="2.6" fill="#719653"/>
 				</g>
 			</svg>
 			<span>KYEJU HANA</span>
@@ -157,7 +155,7 @@
 	<!-- ============ HERO ============ -->
 	<section class="hero" id="top" data-ambient="petals">
 		<div class="hero-glow" aria-hidden="true"></div>
-		<canvas id="lily-canvas" aria-label="Interactive 3D stargazer lily. Move your mouse or drag to turn it." role="img"></canvas>
+		<img class="hero-banner" src="assets/img/team/KyeJuHanaLogoV1.png" alt="Kyeju Hana logo">
 
 		<div class="wrap">
 			<div class="hero-kicker" data-hero-in><span class="dot"></span>Unreal co-development studio · London</div>
@@ -180,7 +178,6 @@
 		<div class="hero-foot" aria-hidden="true">
 			<div class="wrap">
 				<span class="scroll-cue"><i></i>Scroll to explore</span>
-				<span class="hero-hint">✿ Drag the lily</span>
 			</div>
 		</div>
 	</section>
@@ -219,8 +216,8 @@
 			<p class="eyebrow" id="manifesto-title">The studio</p>
 			<p class="manifesto-text" id="manifesto-text">
 				We're a London studio with a <span class="hl">kaiju's appetite</span> and a
-				<span class="hl-gold">lily's eye for detail.</span> We slot into your team, speak fluent
-				<span class="hl">Unreal</span>, and help build games with <span class="hl-gold">monstrous passion.</span>
+				<span class="hl-sage">lily's eye for detail.</span> We slot into your team, speak fluent
+				<span class="hl">Unreal</span>, and help build games with <span class="hl-sage">monstrous passion.</span>
 			</p>
 			<div class="manifesto-sign">
 				<svg viewBox="0 0 40 40" aria-hidden="true"><use href="#lily-mark"/></svg>
@@ -489,10 +486,9 @@
 
 			<div class="team-grid">
 				<article class="member" data-reveal>
-					<div class="member-portrait" style="--tint: rgba(232,64,122,.6)">
-						<span class="member-initials">HM</span>
+					<div class="member-portrait" style="--tint: rgba(143,16,43,.6)">
 						<span class="member-class">Designer</span>
-						<svg class="silhouette" viewBox="0 0 200 200" aria-hidden="true"><use href="#bust"/></svg>
+						<img src="assets/img/team/HumzaPFP.png" alt="Humza Mustafa">
 						<span class="member-select">▸ Player 1 ready</span>
 					</div>
 					<div class="member-body">
@@ -507,10 +503,9 @@
 				</article>
 
 				<article class="member" data-reveal style="--delay:.1s">
-					<div class="member-portrait" style="--tint: rgba(242,179,61,.55)">
-						<span class="member-initials">KTB</span>
+					<div class="member-portrait" style="--tint: rgba(113,150,83,.55)">
 						<span class="member-class">3D Artist</span>
-						<svg class="silhouette" viewBox="0 0 200 200" aria-hidden="true"><use href="#bust"/></svg>
+						<img src="assets/img/team/KyePFP.png" alt="Kye Takeuchi-Brown">
 						<span class="member-select">▸ Player 2 ready</span>
 					</div>
 					<div class="member-body">
@@ -525,10 +520,9 @@
 				</article>
 
 				<article class="member" data-reveal style="--delay:.2s">
-					<div class="member-portrait" style="--tint: rgba(251,233,240,.4)">
-						<span class="member-initials">HMQ</span>
+					<div class="member-portrait member-portrait--full" style="--tint: rgba(243,244,239,.4)">
 						<span class="member-class">Tech Artist</span>
-						<svg class="silhouette" viewBox="0 0 200 200" aria-hidden="true"><use href="#bust"/></svg>
+						<img src="assets/img/team/HanaPFP.jpg" alt="Hana Maqbool">
 						<span class="member-select">▸ Player 3 ready</span>
 					</div>
 					<div class="member-body">
@@ -697,18 +691,18 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 	<symbol id="lily-mark" viewBox="0 0 40 40">
 		<g transform="translate(20 20)">
-			<path d="M0 0 C-4 -6 -3 -14 0 -18 C3 -14 4 -6 0 0Z" fill="#e8407a"/>
-			<path d="M0 0 C-4 -6 -3 -14 0 -18 C3 -14 4 -6 0 0Z" fill="#fbe9f0" transform="rotate(60)"/>
-			<path d="M0 0 C-4 -6 -3 -14 0 -18 C3 -14 4 -6 0 0Z" fill="#e8407a" transform="rotate(120)"/>
-			<path d="M0 0 C-4 -6 -3 -14 0 -18 C3 -14 4 -6 0 0Z" fill="#fbe9f0" transform="rotate(180)"/>
-			<path d="M0 0 C-4 -6 -3 -14 0 -18 C3 -14 4 -6 0 0Z" fill="#e8407a" transform="rotate(240)"/>
-			<path d="M0 0 C-4 -6 -3 -14 0 -18 C3 -14 4 -6 0 0Z" fill="#fbe9f0" transform="rotate(300)"/>
-			<circle r="2.6" fill="#f2b33d"/>
+			<path d="M0 0 C-4 -6 -3 -14 0 -18 C3 -14 4 -6 0 0Z" fill="#8f102b"/>
+			<path d="M0 0 C-4 -6 -3 -14 0 -18 C3 -14 4 -6 0 0Z" fill="#f3f4ef" transform="rotate(60)"/>
+			<path d="M0 0 C-4 -6 -3 -14 0 -18 C3 -14 4 -6 0 0Z" fill="#8f102b" transform="rotate(120)"/>
+			<path d="M0 0 C-4 -6 -3 -14 0 -18 C3 -14 4 -6 0 0Z" fill="#f3f4ef" transform="rotate(180)"/>
+			<path d="M0 0 C-4 -6 -3 -14 0 -18 C3 -14 4 -6 0 0Z" fill="#8f102b" transform="rotate(240)"/>
+			<path d="M0 0 C-4 -6 -3 -14 0 -18 C3 -14 4 -6 0 0Z" fill="#f3f4ef" transform="rotate(300)"/>
+			<circle r="2.6" fill="#719653"/>
 		</g>
 	</symbol>
 	<symbol id="bust" viewBox="0 0 200 200">
-		<path fill="#07050c" d="M100 34c22 0 38 17 38 40 0 16-7 29-17 36v8c26 6 52 20 60 44l6 38H13l6-38c8-24 34-38 60-44v-8c-10-7-17-20-17-36 0-23 16-40 38-40z"/>
-		<path fill="none" stroke="rgba(232,64,122,.55)" stroke-width="1.4" d="M100 34c22 0 38 17 38 40 0 16-7 29-17 36v8c26 6 52 20 60 44l6 38M100 34c-22 0-38 17-38 40 0 16 7 29 17 36v8c-26 6-52 20-60 44l-6 38"/>
+		<path fill="#080909" d="M100 34c22 0 38 17 38 40 0 16-7 29-17 36v8c26 6 52 20 60 44l6 38H13l6-38c8-24 34-38 60-44v-8c-10-7-17-20-17-36 0-23 16-40 38-40z"/>
+		<path fill="none" stroke="rgba(143,16,43,.55)" stroke-width="1.4" d="M100 34c22 0 38 17 38 40 0 16-7 29-17 36v8c26 6 52 20 60 44l6 38M100 34c-22 0-38 17-38 40 0 16 7 29 17 36v8c-26 6-52 20-60 44l-6 38"/>
 	</symbol>
 </svg>
 
@@ -718,12 +712,5 @@
 <script src="js/ambient.js"></script>
 <script src="js/main.js"></script>
 
-<script type="importmap">
-{ "imports": {
-	"three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-	"three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-} }
-</script>
-<script type="module" src="js/lily.js"></script>
 </body>
 </html>

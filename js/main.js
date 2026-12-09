@@ -37,15 +37,13 @@
     const MAX_MS = 7000;
     const start  = performance.now();
 
-    const tasks = { fonts: false, window: false, lily: !$('#lily-canvas') };
+    const tasks = { fonts: false, window: false };
     const done  = () => Object.values(tasks).filter(Boolean).length / Object.keys(tasks).length;
 
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { tasks.fonts = true; });
     else tasks.fonts = true;
     if (document.readyState === 'complete') tasks.window = true;
     else window.addEventListener('load', () => { tasks.window = true; });
-    window.addEventListener('kh:lily-ready', () => { tasks.lily = true; });
-
     let shown = 0, finished = false;
 
     function tick(now) {
@@ -77,25 +75,7 @@
 
     $('#loader-skip').addEventListener('click', () => { shown = 1; finish(); });
     requestAnimationFrame(tick);
-
-    // If the 3D lily never reports in (old GPU, blocked CDN), show the SVG fallback
-    setTimeout(() => {
-      if (!tasks.lily) {
-        tasks.lily = true;
-        window.dispatchEvent(new Event('kh:lily-fallback'));
-      }
-    }, 5000);
   }());
-
-  // SVG fallback for the hero lily
-  window.addEventListener('kh:lily-fallback', () => {
-    const hero = $('.hero');
-    if (!hero || $('.lily-fallback', hero)) return;
-    const canvas = $('#lily-canvas');
-    if (canvas) canvas.style.display = 'none';
-    hero.insertAdjacentHTML('afterbegin',
-      '<svg class="lily-fallback" viewBox="0 0 40 40" aria-hidden="true"><use href="#lily-mark"/></svg>');
-  });
 
   // ── Page transition curtain ───────────────────────────────────────────────
   (function transitions() {
@@ -140,11 +120,11 @@
     ring.id = 'cursor-ring';
     /*let petals = '';
     for (let i = 0; i < 6; i++) {
-      petals += '<path d="M23 23 C19 17 20 9 23 4 C26 9 27 17 23 23Z" fill="' + (i % 2 ? '#fbe9f0' : '#e8407a') +
+      petals += '<path d="M23 23 C19 17 20 9 23 4 C26 9 27 17 23 23Z" fill="' + (i % 2 ? '#f3f4ef' : '#8f102b') +
                 '" transform="rotate(' + (i * 60) + ' 23 23)"/>';
     }*/
     ring.innerHTML = '<div class="ring"></div><svg viewBox="0 0 46 46"><g>' 
-                     '<circle cx="23" cy="23" r="2.6" fill="#f2b33d"/></g></svg>';
+                     '<circle cx="23" cy="23" r="2.6" fill="#719653"/></g></svg>';
     const trail = document.createElement('canvas');
     trail.id = 'cursor-trail';
     document.body.append(trail, ring, dot);
@@ -162,7 +142,7 @@
     let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my, lx = mx, ly = my;
     let visible = false;
     const bits = [];
-    const COLORS = ['232,64,122', '251,233,240', '255,122,166', '242,179,61'];
+    const COLORS = ['143,16,43', '243,244,239', '182,66,89', '113,150,83'];
 
     addEventListener('pointermove', e => {
       mx = e.clientX; my = e.clientY;
@@ -172,7 +152,7 @@
     addEventListener('pointerdown', () => ring.classList.add('is-down'));
     addEventListener('pointerup',   () => ring.classList.remove('is-down'));
 
-    const HOVER = 'a, button, [data-tilt], [data-compare], .pick, select, input, textarea, .marquee-item, .gallery a, #lily-canvas';
+    const HOVER = 'a, button, [data-tilt], [data-compare], .pick, select, input, textarea, .marquee-item, .gallery a';
     document.addEventListener('pointerover', e => {
       const t = e.target.closest(HOVER);
       ring.classList.toggle('is-hover', !!t);
@@ -348,30 +328,30 @@
   function stageLily(t) {
     const stemH = 8 + t * 34;
     const hx = 40, hy = 76 - stemH;
-    let s = '<path d="M14 76 H66" stroke="rgba(251,233,240,.25)" stroke-width="1"/>';
+    let s = '<path d="M14 76 H66" stroke="rgba(243,244,239,.25)" stroke-width="1"/>';
     s += '<path d="M40 76 C40 ' + (76 - stemH * .5) + ' ' + (40 + 2 * t) + ' ' + (hy + 6) + ' 40 ' + hy +
-         '" stroke="#5fae6a" stroke-width="2" fill="none" stroke-linecap="round"/>';
+         '" stroke="#719653" stroke-width="2" fill="none" stroke-linecap="round"/>';
     if (t > .15) {
       const ly = 76 - stemH * .45, k = Math.min(1, t * 1.4);
       s += '<path d="M40 ' + ly + ' C' + (40 - 12 * k) + ' ' + (ly - 2) + ' ' + (40 - 16 * k) + ' ' + (ly - 10 * k) + ' ' + (40 - 18 * k) + ' ' + (ly - 14 * k) +
-           ' C' + (40 - 8 * k) + ' ' + (ly - 12 * k) + ' 40 ' + (ly - 6) + ' 40 ' + ly + 'Z" fill="#4c9a5b"/>';
+           ' C' + (40 - 8 * k) + ' ' + (ly - 12 * k) + ' 40 ' + (ly - 6) + ' 40 ' + ly + 'Z" fill="#56743d"/>';
       s += '<path d="M40 ' + (ly + 6) + ' C' + (40 + 12 * k) + ' ' + (ly + 4) + ' ' + (40 + 16 * k) + ' ' + (ly - 4 * k) + ' ' + (40 + 18 * k) + ' ' + (ly - 8 * k) +
-           ' C' + (40 + 8 * k) + ' ' + (ly - 6 * k) + ' 40 ' + ly + ' 40 ' + (ly + 6) + 'Z" fill="#5fae6a"/>';
+           ' C' + (40 + 8 * k) + ' ' + (ly - 6 * k) + ' 40 ' + ly + ' 40 ' + (ly + 6) + 'Z" fill="#719653"/>';
     }
     if (t < .1) {
-      s += '<ellipse cx="40" cy="72" rx="5" ry="3.5" fill="#f2b33d"/>';
+      s += '<ellipse cx="40" cy="72" rx="5" ry="3.5" fill="#719653"/>';
     } else {
       const L = 7 + t * 17, w = L * .32, spread = 4 + t * 78;
       const fan = [-1, -.6, -.2, .2, .6, 1];
       fan.forEach((f, i) => {
-        s += '<path transform="translate(' + hx + ' ' + hy + ') rotate(' + (f * spread) + ')" fill="' + (i % 2 ? '#ff7aa6' : '#e8407a') + '" ' +
+        s += '<path transform="translate(' + hx + ' ' + hy + ') rotate(' + (f * spread) + ')" fill="' + (i % 2 ? '#b64259' : '#8f102b') + '" ' +
              'd="M0 0 C' + (-w) + ' ' + (-L * .35) + ' ' + (-w * .6) + ' ' + (-L * .8) + ' 0 ' + (-L) +
              ' C' + (w * .6) + ' ' + (-L * .8) + ' ' + w + ' ' + (-L * .35) + ' 0 0Z"/>';
       });
       if (t > .7) {
         for (let i = 0; i < 5; i++) {
           const a = (-60 + i * 30) * Math.PI / 180;
-          s += '<circle cx="' + (hx + Math.sin(a) * L * .55) + '" cy="' + (hy - Math.cos(a) * L * .55) + '" r="1.6" fill="#f2b33d"/>';
+          s += '<circle cx="' + (hx + Math.sin(a) * L * .55) + '" cy="' + (hy - Math.cos(a) * L * .55) + '" r="1.6" fill="#719653"/>';
         }
       }
     }

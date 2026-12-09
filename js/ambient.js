@@ -48,7 +48,7 @@
   const rand = (a, b) => a + Math.random() * (b - a);
 
   // ── Petals ────────────────────────────────────────────────────────────────
-  const PETAL_COLORS = ['232,64,122', '255,122,166', '251,233,240', '184,37,90'];
+  const PETAL_COLORS = ['143,16,43', '182,66,89', '243,244,239', '101,11,32'];
   const petals = Array.from({ length: small ? 16 : 32 }, () => ({
     x: rand(0, innerWidth), y: rand(-innerHeight, innerHeight),
     s: rand(5, 13), vy: rand(.25, .8), sway: rand(0, Math.PI * 2), swaySpd: rand(.006, .016),
@@ -91,7 +91,7 @@
   // ── Motes ─────────────────────────────────────────────────────────────────
   const motes = Array.from({ length: small ? 30 : 60 }, () => ({
     x: rand(0, innerWidth), y: rand(0, innerHeight), r: rand(.6, 2.2),
-    vy: rand(.15, .55), ph: rand(0, Math.PI * 2), gold: Math.random() < .65
+    vy: rand(.15, .55), ph: rand(0, Math.PI * 2), sage: Math.random() < .65
   }));
 
   function drawMotes(w, t) {
@@ -103,7 +103,7 @@
       if (d < 110 && d > 0) { m.x += dx / d * 1.2; m.y += dy / d * 1.2; }
       if (m.y < -10) { m.y = H + 10; m.x = rand(0, W); }
       const flick = .55 + .45 * Math.sin(t * .003 + m.ph * 3);
-      const col = m.gold ? '242,179,61' : '232,64,122';
+      const col = m.sage ? '113,150,83' : '143,16,43';
       ctx.globalAlpha = .12 * flick * w;
       ctx.fillStyle = 'rgb(' + col + ')';
       ctx.beginPath(); ctx.arc(m.x, m.y, m.r * 4, 0, Math.PI * 2); ctx.fill();
@@ -128,7 +128,7 @@
       const y = horizon + Math.pow(z, 2.2) * (H - horizon + 200);
       if (y > H + 5) continue;
       ctx.globalAlpha = Math.min(1, z * 1.6) * .13 * w;
-      ctx.strokeStyle = '#e8407a';
+      ctx.strokeStyle = '#8f102b';
       ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
     }
     // converging verticals
@@ -136,19 +136,19 @@
       const bx = W / 2 + j * (W / cols) * 1.6;
       const isAxis = j === 0;
       ctx.globalAlpha = (isAxis ? .3 : .1) * w;
-      ctx.strokeStyle = isAxis ? '#5fd38a' : '#e8407a';   // UE green Y-axis down the middle
+      ctx.strokeStyle = isAxis ? '#719653' : '#8f102b';   // UE green Y-axis down the middle
       ctx.beginPath(); ctx.moveTo(vx, horizon); ctx.lineTo(bx, H + 200); ctx.stroke();
     }
     // UE red X-axis
     const axisY = horizon + Math.pow(.62, 2.2) * (H - horizon + 200);
     ctx.globalAlpha = .28 * w;
-    ctx.strokeStyle = '#ff5c5c';
+    ctx.strokeStyle = '#8f102b';
     ctx.beginPath(); ctx.moveTo(0, axisY); ctx.lineTo(W, axisY); ctx.stroke();
 
     // horizon fade
     const fade = ctx.createLinearGradient(0, horizon - 10, 0, horizon + 120);
-    fade.addColorStop(0, 'rgba(13,10,20,1)');
-    fade.addColorStop(1, 'rgba(13,10,20,0)');
+    fade.addColorStop(0, 'rgba(8,9,9,1)');
+    fade.addColorStop(1, 'rgba(8,9,9,0)');
     ctx.globalAlpha = w;
     ctx.fillStyle = fade;
     ctx.fillRect(0, horizon - 10, W, 130);
@@ -157,8 +157,8 @@
     if (mx > -999 && my > horizon) {
       ctx.globalCompositeOperation = 'lighter';
       const g = ctx.createRadialGradient(mx, my, 0, mx, my, 220);
-      g.addColorStop(0, 'rgba(232,64,122,.16)');
-      g.addColorStop(1, 'rgba(232,64,122,0)');
+      g.addColorStop(0, 'rgba(143,16,43,.16)');
+      g.addColorStop(1, 'rgba(143,16,43,0)');
       ctx.globalAlpha = w;
       ctx.fillStyle = g;
       ctx.fillRect(mx - 220, my - 220, 440, 440);
